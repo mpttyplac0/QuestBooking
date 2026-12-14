@@ -1,0 +1,38 @@
+@model Player
+@{ ViewData["Title"] = Model.Id == 0 ? "Новий гравець" : "Редагування гравця"; }
+<h1 id="page-title">@ViewData["Title"]</h1>
+<p class="subtitle">Телефон вводиться у форматі +380XXXXXXXXX.</p>
+<div class="card form">
+    <form asp-action="Save" method="post" id="player-form" novalidate>
+        <div asp-validation-summary="ModelOnly" class="form-errors"></div>
+        <input type="hidden" asp-for="Id" />
+        <div class="field">
+            <label asp-for="FullName"></label>
+            <input asp-for="FullName" id="FullName" />
+            <span asp-validation-for="FullName" class="field-error"></span>
+        </div>
+        <div class="row2">
+            <div class="field">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" id="Email" type="text" />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Phone"></label>
+                <input asp-for="Phone" id="Phone" type="text" />
+                <span asp-validation-for="Phone" class="field-error"></span>
+            </div>
+        </div>
+        <div class="field">
+            <label asp-for="Card"></label>
+            <select asp-for="Card" id="Card">
+                <option value="Standard">Без карти</option>
+                <option value="ClubCard">Клубна карта (−20 %)</option>
+            </select>
+        </div>
+        <div class="actions">
+            <button class="btn btn-primary" type="submit" id="btn-save">Зберегти</button>
+            <a class="btn" asp-action="Index">Скасувати</a>
+        </div>
+    </form>
+</div>

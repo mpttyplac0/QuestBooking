@@ -1,0 +1,40 @@
+@model List<Booking>
+@{
+    var player = (Player)ViewBag.Player;
+    ViewData["Title"] = "Бронювання гравця";
+    var returnUrl = Context.Request.Path.ToString();
+}
+<h1 id="page-title">Бронювання: @player.FullName</h1>
+<p class="subtitle">Скасувати бронювання можна не пізніше ніж за 2 години до початку гри. Ліміт — 5 ігор на тиждень.</p>
+<table class="grid" id="player-bookings-table">
+    <thead><tr><th>Квест</th><th>Коли</th><th>Кімната</th><th>Сплачено</th><th>Статус</th><th></th></tr></thead>
+    <tbody>
+    @if (!Model.Any())
+    {
+        <tr><td colspan="6" class="empty">У гравця ще немає бронювань.</td></tr>
+    }
+    @foreach (var b in Model)
+    {
+        <tr class="booking-row" data-id="@b.Id">
+            <td class="col-title">@b.Session?.Title</td>
+            <td>@b.Session?.StartTime.ToString("dd.MM.yyyy HH:mm")</td>
+            <td>@b.Session?.Room?.Name</td>
+            <td class="col-price">@b.PaidPrice.ToString("0.00") грн</td>
+            <td class="col-status">
+                @if (b.Status == BookingStatus.Active) { <span class="badge badge-free">Активний</span> }
+                else { <span class="badge badge-cancelled">Скасовано</span> }
+            </td>
+            <td>
+                @if (b.Status == BookingStatus.Active)
+                {
+                    <form class="inline" asp-controller="Bookings" asp-action="Cancel" asp-route-id="@b.Id" method="post">
+                        <input type="hidden" name="returnUrl" value="@returnUrl" />
+                        <button class="btn btn-sm btn-danger btn-cancel" type="submit">Скасувати</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+<p style="margin-top:16px"><a asp-action="Index">← До списку гравців</a></p>

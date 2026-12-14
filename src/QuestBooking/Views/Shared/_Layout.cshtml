@@ -1,0 +1,34 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — QuestHub</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" id="brand" asp-controller="Home" asp-action="Index"><span class="brand-dot"></span>QuestHub</a>
+        <nav class="menu">
+            <a id="nav-sessions" asp-controller="Sessions" asp-action="Index">Розклад</a>
+            <a id="nav-bookings" asp-controller="Bookings" asp-action="Index">Бронювання</a>
+            <a id="nav-players" asp-controller="Players" asp-action="Index">Гравці</a>
+            <a id="nav-gameMasters" asp-controller="GameMasters" asp-action="Index">Ведучі</a>
+            <a id="nav-rooms" asp-controller="Rooms" asp-action="Index">Кімнати</a>
+        </nav>
+    </header>
+    <main class="page">
+        @if (TempData["Success"] is string ok)
+        {
+            <div class="flash flash-ok" id="flash-success" role="status">@ok</div>
+        }
+        @if (TempData["Error"] is string err)
+        {
+            <div class="flash flash-err" id="flash-error" role="alert">@err</div>
+        }
+        @RenderBody()
+    </main>
+    <footer class="foot">QuestHub · бронювання квест-кімнат · @DateTime.Now.Year</footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

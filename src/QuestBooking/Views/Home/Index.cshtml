@@ -1,0 +1,40 @@
+@model List<GameSession>
+@{
+    ViewData["Title"] = "Головна";
+    var now = (DateTime)ViewBag.Now;
+}
+<div class="head-row">
+    <div>
+        <h1 id="page-title">Найближчі ігри</h1>
+        <p class="subtitle">Розклад на 7 днів. Оберіть гру, щоб забронювати місце.</p>
+    </div>
+    <a class="btn btn-primary" id="btn-new-session" asp-controller="Sessions" asp-action="Create">+ Нова гра</a>
+</div>
+
+<table class="grid" id="upcoming-table">
+    <thead>
+        <tr><th>Коли</th><th>Квест</th><th>Кімната</th><th>Ведучий</th><th>Місця</th><th></th></tr>
+    </thead>
+    <tbody>
+    @if (!Model.Any())
+    {
+        <tr><td colspan="6" class="empty">Найближчим часом ігор немає.</td></tr>
+    }
+    @foreach (var s in Model)
+    {
+        var taken = s.Bookings.Count(b => b.Status == BookingStatus.Active);
+        var free = s.MaxParticipants - taken;
+        <tr class="session-row" data-id="@s.Id">
+            <td>@s.StartTime.ToString("dd.MM, ddd HH:mm")</td>
+            <td><strong>@s.Title</strong></td>
+            <td>@s.Room?.Name</td>
+            <td>@s.GameMaster?.FullName</td>
+            <td>
+                @if (free <= 0) { <span class="badge badge-full">немає місць</span> }
+                else { <span class="badge badge-free">вільно @free з @s.MaxParticipants</span> }
+            </td>
+            <td><a class="btn btn-sm" asp-controller="Sessions" asp-action="Details" asp-route-id="@s.Id">Детальніше</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,85 @@
+@model GameSession
+@{
+    ViewData["Title"] = Model.Title;
+    var free = (int)ViewBag.FreePlaces;
+    var now = (DateTime)ViewBag.Now;
+    var returnUrl = Context.Request.Path.ToString();
+    var active = Model.Bookings.Where(b => b.Status == BookingStatus.Active).OrderBy(b => b.Player?.FullName).ToList();
+}
+<div class="head-row">
+    <div>
+        <h1 id="page-title">@Model.Title</h1>
+        <p class="subtitle">@Model.StartTime.ToString("dddd, dd MMMM yyyy, HH:mm")–@Model.EndTime.ToString("HH:mm") · @Model.Room?.Name · ведучий @Model.GameMaster?.FullName</p>
+    </div>
+    <a class="btn" asp-action="Edit" asp-route-id="@Model.Id">Змінити</a>
+</div>
+
+<div class="facts">
+    <div class="fact"><div class="k">Вільних місць</div><div class="v" id="free-places">@free</div></div>
+    <div class="fact"><div class="k">Усього місць</div><div class="v">@Model.MaxParticipants</div></div>
+    <div class="fact"><div class="k">Базова ціна</div><div class="v" id="base-price">@Model.Price.ToString("0.00") грн</div></div>
+    <div class="fact"><div class="k">Тривалість</div><div class="v">@Model.DurationMinutes хв</div></div>
+</div>
+
+<div class="card">
+    <h3 style="margin-top:0">Забронювати місце для гравця</h3>
+    @if (Model.StartTime <= now)
+    {
+        <p class="quote">Гра вже розпочалася — бронювання закрито.</p>
+    }
+    else
+    {
+        <form asp-controller="Bookings" asp-action="Create" method="post" id="booking-form" class="filters">
+            <input type="hidden" name="sessionId" value="@Model.Id" />
+            <div class="field">
+                <label for="playerId">Гравець</label>
+                <select id="playerId" name="playerId" asp-items="ViewBag.Players">
+                    <option value="0">— оберіть гравця —</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" type="submit" id="btn-book">Забронювати</button>
+        </form>
+        <div class="quote" id="price-quote"></div>
+    }
+</div>
+
+<h3>Гравці (@active.Count)</h3>
+<table class="grid" id="participants-table">
+    <thead><tr><th>Гравець</th><th>Заброньовано</th><th>Сплачено</th><th></th></tr></thead>
+    <tbody>
+    @if (!active.Any())
+    {
+        <tr><td colspan="4" class="empty">Поки що ніхто не забронював місце.</td></tr>
+    }
+    @foreach (var b in active)
+    {
+        <tr class="participant-row" data-id="@b.Id">
+            <td class="col-player">@b.Player?.FullName</td>
+            <td>@b.CreatedAt.ToString("dd.MM HH:mm")</td>
+            <td class="col-price">@b.PaidPrice.ToString("0.00") грн</td>
+            <td>
+                <form class="inline" asp-controller="Bookings" asp-action="Cancel" asp-route-id="@b.Id" method="post">
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <button class="btn btn-sm btn-danger btn-cancel" type="submit">Скасувати</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@section Scripts {
+<script>
+    // Попередній розрахунок ціни зі знижками для обраного гравця
+    const sel = document.getElementById('playerId');
+    const out = document.getElementById('price-quote');
+    if (sel) sel.addEventListener('change', async () => {
+        out.textContent = '';
+        if (sel.value === '0') return;
+        const r = await fetch('@Url.Action("Quote", new { id = Model.Id })' + '?playerId=' + sel.value);
+        if (!r.ok) return;
+        const q = await r.json();
+        out.textContent = 'Ціна для гравця: ' + q.price.toFixed(2) + ' грн' + (q.discountPercent > 0 ? ' (знижка ' + q.discountPercent + ' %)' : '');
+    });
+</script>
+}

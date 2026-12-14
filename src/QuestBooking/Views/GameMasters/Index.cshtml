@@ -1,0 +1,29 @@
+@model List<GameMaster>
+@{ ViewData["Title"] = "Ведучі"; }
+<div class="head-row">
+    <div>
+        <h1 id="page-title">Ведучі</h1>
+        <p class="subtitle">Гейм-майстри QuestHub та денний ліміт ігор кожного ведучого.</p>
+    </div>
+    <a class="btn btn-primary" id="btn-create" asp-action="Create">+ Додати ведучого</a>
+</div>
+<table class="grid" id="gameMasters-table">
+    <thead><tr><th>ПІБ</th><th>Жанри</th><th>Email</th><th>Ліміт/день</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var t in Model)
+    {
+        <tr data-id="@t.Id">
+            <td class="col-name">@t.FullName</td>
+            <td>@t.Specialization</td>
+            <td>@t.Email</td>
+            <td>@t.MaxSessionsPerDay</td>
+            <td class="actions">
+                <a class="btn btn-sm" asp-action="Edit" asp-route-id="@t.Id">Редагувати</a>
+                <form class="inline" asp-action="Delete" asp-route-id="@t.Id" method="post">
+                    <button class="btn btn-sm btn-danger" type="submit">Видалити</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,28 @@
+@model List<Room>
+@{ ViewData["Title"] = "Кімнати"; }
+<div class="head-row">
+    <div>
+        <h1 id="page-title">Кімнати</h1>
+        <p class="subtitle">Квест-кімнати та кількість гравців, яку вони вміщують.</p>
+    </div>
+    <a class="btn btn-primary" id="btn-create" asp-action="Create">+ Додати кімнату</a>
+</div>
+<table class="grid" id="rooms-table">
+    <thead><tr><th>Назва</th><th>Місткість</th><th>Опис</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var h in Model)
+    {
+        <tr data-id="@h.Id">
+            <td class="col-name">@h.Name</td>
+            <td class="col-capacity">@h.Capacity</td>
+            <td>@h.Description</td>
+            <td class="actions">
+                <a class="btn btn-sm" asp-action="Edit" asp-route-id="@h.Id">Редагувати</a>
+                <form class="inline" asp-action="Delete" asp-route-id="@h.Id" method="post">
+                    <button class="btn btn-sm btn-danger" type="submit">Видалити</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,33 @@
+@model List<Player>
+@{ ViewData["Title"] = "Гравці"; }
+<div class="head-row">
+    <div>
+        <h1 id="page-title">Гравці</h1>
+        <p class="subtitle">Власники клубної карти мають знижку 20 % на кожну гру.</p>
+    </div>
+    <a class="btn btn-primary" id="btn-create" asp-action="Create">+ Додати гравця</a>
+</div>
+<table class="grid" id="players-table">
+    <thead><tr><th>ПІБ</th><th>Email</th><th>Телефон</th><th>Клубна карта</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var m in Model)
+    {
+        <tr data-id="@m.Id">
+            <td class="col-name">@m.FullName</td>
+            <td>@m.Email</td>
+            <td>@m.Phone</td>
+            <td>
+                @if (m.Card == PlayerCard.ClubCard) { <span class="badge badge-premium">Клубна карта</span> }
+                else { <span class="badge">Без карти</span> }
+            </td>
+            <td class="actions">
+                <a class="btn btn-sm" asp-action="Bookings" asp-route-id="@m.Id">Бронювання</a>
+                <a class="btn btn-sm" asp-action="Edit" asp-route-id="@m.Id">Редагувати</a>
+                <form class="inline" asp-action="Delete" asp-route-id="@m.Id" method="post">
+                    <button class="btn btn-sm btn-danger" type="submit">Видалити</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

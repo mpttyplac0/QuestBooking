@@ -1,0 +1,28 @@
+@model Room
+@{ ViewData["Title"] = Model.Id == 0 ? "Нова кімната" : "Редагування кімнати"; }
+<h1 id="page-title">@ViewData["Title"]</h1>
+<p class="subtitle">Місткість — від 2 до 8 гравців.</p>
+<div class="card form">
+    <form asp-action="Save" method="post" id="room-form" novalidate>
+        <div asp-validation-summary="ModelOnly" class="form-errors"></div>
+        <input type="hidden" asp-for="Id" />
+        <div class="field">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" id="Name" />
+            <span asp-validation-for="Name" class="field-error"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Capacity"></label>
+            <input asp-for="Capacity" id="Capacity" type="number" />
+            <span asp-validation-for="Capacity" class="field-error"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description" id="Description" rows="3"></textarea>
+        </div>
+        <div class="actions">
+            <button class="btn btn-primary" type="submit" id="btn-save">Зберегти</button>
+            <a class="btn" asp-action="Index">Скасувати</a>
+        </div>
+    </form>
+</div>

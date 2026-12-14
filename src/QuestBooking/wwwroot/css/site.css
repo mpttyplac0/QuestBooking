@@ -1,0 +1,114 @@
+/* QuestHub — тема «Нічний квест» */
+:root {
+    --bg: #0b0d14;
+    --bg-glow: #151028;
+    --card: #141824;
+    --card-2: #1a1f2e;
+    --line: #262c3d;
+    --ink: #e6e8f0;
+    --muted: #8b92a8;
+    --accent: #22d3ee;          /* неоново-бірюзовий */
+    --accent-dark: #0891b2;
+    --accent-2: #d946ef;        /* пурпуровий */
+    --ok: #34d399;
+    --ok-bg: rgba(52, 211, 153, .12);
+    --err: #fb7185;
+    --err-bg: rgba(251, 113, 133, .12);
+    --warn: #fbbf24;
+    --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+body {
+    margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; font-size: 15px;
+    color: var(--ink);
+    background: radial-gradient(1200px 600px at 85% -10%, var(--bg-glow), transparent 60%), var(--bg);
+    min-height: 100vh;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+    display: flex; align-items: center; justify-content: space-between; padding: 14px 32px;
+    background: rgba(11, 13, 20, .85); border-bottom: 1px solid var(--line);
+}
+.brand { color: #fff; font-weight: 800; font-size: 20px; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; text-transform: uppercase; }
+.brand:hover { text-decoration: none; }
+.brand-dot {
+    width: 14px; height: 14px; border-radius: 50%; background: var(--accent-2);
+    box-shadow: 0 0 10px var(--accent-2), 0 0 22px rgba(217, 70, 239, .5);
+}
+.menu { display: flex; gap: 6px; }
+.menu a { color: var(--muted); padding: 8px 14px; border-radius: 8px; }
+.menu a:hover { background: rgba(34, 211, 238, .08); color: var(--accent); text-decoration: none; }
+
+.page { max-width: 1100px; margin: 28px auto; padding: 0 24px; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; }
+
+h1 { font-size: 26px; margin: 0 0 6px; color: #fff; }
+h3 { color: #fff; }
+.subtitle { color: var(--muted); margin: 0 0 22px; }
+.head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 20px; }
+
+table.grid { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.grid th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--accent); background: var(--card-2); padding: 11px 14px; border-bottom: 1px solid var(--line); }
+.grid td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.grid tr:last-child td { border-bottom: none; }
+.grid tbody tr:hover td { background: rgba(34, 211, 238, .04); }
+.grid td.actions { display: table-cell; white-space: nowrap; }
+.grid td.actions > * { margin-right: 4px; }
+.empty { text-align: center; color: var(--muted); padding: 26px !important; }
+
+.btn {
+    display: inline-block; border: 1px solid var(--line); background: var(--card-2); color: var(--ink);
+    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 14px; font-family: inherit;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.btn-primary {
+    background: var(--accent); border-color: var(--accent); color: #04121a; font-weight: 700;
+    box-shadow: 0 0 14px rgba(34, 211, 238, .35);
+}
+.btn-primary:hover { background: #67e8f9; border-color: #67e8f9; color: #04121a; box-shadow: 0 0 20px rgba(34, 211, 238, .55); }
+.btn-danger { color: var(--err); }
+.btn-danger:hover { border-color: var(--err); color: var(--err); }
+.btn-sm { padding: 5px 10px; font-size: 13px; }
+.inline { display: inline; }
+.actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+.form { max-width: 560px; }
+.field { margin-bottom: 16px; }
+.field label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; color: #cfd3e0; }
+.field input, .field select, .field textarea {
+    width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font-size: 15px;
+    font-family: inherit; background: #0f121b; color: var(--ink); color-scheme: dark;
+}
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(34, 211, 238, .2); }
+.field-error { color: var(--err); font-size: 13px; margin-top: 4px; display: block; }
+.input-validation-error { border-color: var(--err) !important; box-shadow: 0 0 0 3px rgba(251, 113, 133, .15) !important; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.form-errors { background: var(--err-bg); color: var(--err); border: 1px solid rgba(251, 113, 133, .4); border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; }
+.form-errors ul { margin: 0; padding-left: 18px; }
+.validation-summary-valid { display: none; }
+
+.flash { padding: 12px 16px; border-radius: 10px; margin-bottom: 18px; font-weight: 500; }
+.flash-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid rgba(52, 211, 153, .4); }
+.flash-err { background: var(--err-bg); color: var(--err); border: 1px solid rgba(251, 113, 133, .4); }
+
+.badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--card-2); color: var(--muted); border: 1px solid var(--line); }
+.badge-full { background: var(--err-bg); color: var(--err); border-color: rgba(251, 113, 133, .35); }
+.badge-free { background: var(--ok-bg); color: var(--ok); border-color: rgba(52, 211, 153, .35); }
+.badge-premium { background: rgba(217, 70, 239, .14); color: #f0abfc; border-color: rgba(217, 70, 239, .4); }
+.badge-cancelled { text-decoration: line-through; }
+
+.filters { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 16px; }
+.filters .field { margin: 0; }
+.filters select, .filters input { min-width: 180px; }
+
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+.fact { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.fact .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+.fact .v { font-size: 20px; font-weight: 700; margin-top: 4px; color: var(--accent); text-shadow: 0 0 12px rgba(34, 211, 238, .35); }
+.quote { color: var(--warn); margin-top: 8px; font-size: 14px; }

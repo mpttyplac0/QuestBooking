@@ -1,0 +1,36 @@
+@model GameMaster
+@{ ViewData["Title"] = Model.Id == 0 ? "Новий ведучий" : "Редагування ведучого"; }
+<h1 id="page-title">@ViewData["Title"]</h1>
+<p class="subtitle">Денний ліміт визначає, скільки ігор ведучий може провести за день.</p>
+<div class="card form">
+    <form asp-action="Save" method="post" id="gameMaster-form" novalidate>
+        <div asp-validation-summary="ModelOnly" class="form-errors"></div>
+        <input type="hidden" asp-for="Id" />
+        <div class="field">
+            <label asp-for="FullName"></label>
+            <input asp-for="FullName" id="FullName" />
+            <span asp-validation-for="FullName" class="field-error"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Specialization"></label>
+            <input asp-for="Specialization" id="Specialization" />
+            <span asp-validation-for="Specialization" class="field-error"></span>
+        </div>
+        <div class="row2">
+            <div class="field">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" id="Email" type="text" />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="MaxSessionsPerDay"></label>
+                <input asp-for="MaxSessionsPerDay" id="MaxSessionsPerDay" type="number" />
+                <span asp-validation-for="MaxSessionsPerDay" class="field-error"></span>
+            </div>
+        </div>
+        <div class="actions">
+            <button class="btn btn-primary" type="submit" id="btn-save">Зберегти</button>
+            <a class="btn" asp-action="Index">Скасувати</a>
+        </div>
+    </form>
+</div>

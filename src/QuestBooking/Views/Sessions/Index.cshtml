@@ -1,0 +1,56 @@
+@model List<GameSession>
+@{
+    ViewData["Title"] = "Розклад";
+    var now = (DateTime)ViewBag.Now;
+}
+<div class="head-row">
+    <div>
+        <h1 id="page-title">Розклад ігор</h1>
+        <p class="subtitle">Квест-центр працює з 10:00 до 23:00. Тривалість гри — від 30 до 180 хвилин.</p>
+    </div>
+    <a class="btn btn-primary" id="btn-create" asp-action="Create">+ Нова гра</a>
+</div>
+
+<form method="get" class="filters" id="filter-form">
+    <div class="field">
+        <label for="filter-room">Кімната</label>
+        <select id="filter-room" name="roomId" asp-items="ViewBag.Rooms">
+            <option value="">Усі кімнати</option>
+        </select>
+    </div>
+    <div class="field">
+        <label for="filter-date">Дата</label>
+        <input id="filter-date" name="date" type="date" value="@ViewBag.Date" />
+    </div>
+    <button class="btn" type="submit" id="btn-filter">Показати</button>
+    <a class="btn" asp-action="Index" id="btn-reset-filter">Скинути</a>
+</form>
+
+<table class="grid" id="sessions-table">
+    <thead><tr><th>Початок</th><th>Квест</th><th>Кімната</th><th>Ведучий</th><th>Тривалість</th><th>Ціна</th><th>Місця</th><th></th></tr></thead>
+    <tbody>
+    @if (!Model.Any())
+    {
+        <tr><td colspan="8" class="empty" id="no-sessions">Ігор за обраними умовами не знайдено.</td></tr>
+    }
+    @foreach (var s in Model)
+    {
+        var taken = s.Bookings.Count(b => b.Status == BookingStatus.Active);
+        <tr class="session-row" data-id="@s.Id">
+            <td>@s.StartTime.ToString("dd.MM.yyyy HH:mm")</td>
+            <td class="col-title"><a asp-action="Details" asp-route-id="@s.Id">@s.Title</a></td>
+            <td class="col-room">@s.Room?.Name</td>
+            <td>@s.GameMaster?.FullName</td>
+            <td>@s.DurationMinutes хв</td>
+            <td>@s.Price.ToString("0.00") грн</td>
+            <td>@taken / @s.MaxParticipants</td>
+            <td class="actions">
+                <a class="btn btn-sm" asp-action="Edit" asp-route-id="@s.Id">Змінити</a>
+                <form class="inline" asp-action="Delete" asp-route-id="@s.Id" method="post">
+                    <button class="btn btn-sm btn-danger" type="submit">Видалити</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
